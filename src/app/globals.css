@@ -1,0 +1,493 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN SYSTEM — Mayur Jalan
+   Hardware × Software × Intelligence
+   ============================================================ */
+
+@theme {
+  /* --- Surfaces: near-black → graphite ------------------- */
+  --color-ink: #08090b;
+  --color-ink-2: #0b0d10;
+  --color-ink-3: #101317;
+  --color-ink-4: #161a1f;
+
+  /* --- Lines --------------------------------------------- */
+  --color-line: rgba(255, 255, 255, 0.07);
+  --color-line-2: rgba(255, 255, 255, 0.12);
+  --color-line-3: rgba(255, 255, 255, 0.2);
+
+  /* --- Type ---------------------------------------------- */
+  --color-bone: #eef1f5;
+  --color-mute: #99a2ae;
+  --color-dim: #626a76;
+
+  /* --- Single accent: electric blue ---------------------- */
+  --color-accent: #4c8dff;
+  --color-accent-2: #82b1ff;
+  --color-accent-3: #2b6bf0;
+
+  /* --- Fonts --------------------------------------------- */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display:
+    var(--font-display-face), var(--font-geist-sans), ui-sans-serif, sans-serif;
+
+  /* --- Motion -------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* --- Radii: restrained --------------------------------- */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Timing scale */
+  --t-fast: 160ms;
+  --t-base: 240ms;
+  --t-slow: 420ms;
+  --t-slower: 700ms;
+
+  /* Layout rhythm */
+  --gutter: 1.5rem;
+  --shell: 1240px;
+  --section-y: clamp(6rem, 13vh, 10.5rem);
+  --nav-h: 68px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 3.5rem;
+  }
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  /* Belongs on html, not body — on body it makes body its own scroll
+     container, which breaks scrollIntoView and anchor scrolling. */
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  font-feature-settings:
+    "kern" 1,
+    "liga" 1,
+    "calt" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Any heading gets the display face, including the ones sized inline. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* Mono is used for labels — keep its figures aligned and its
+   spacing from collapsing at very small sizes. */
+.font-mono,
+[class*="t-label"],
+[class*="t-meta"] {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 34%, transparent);
+  color: #fff;
+}
+
+/* Scrollbar — thin, graphite */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 99px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============================================================
+   FOCUS — always visible, never only-color
+   ============================================================ */
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+/* ============================================================
+   LAYOUT PRIMITIVES
+   ============================================================ */
+
+@utility shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* ============================================================
+   TYPOGRAPHY SCALE — fluid, editorial
+   ============================================================ */
+
+@utility t-display {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 10rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+
+@utility t-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6.2vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+@utility t-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.8vw, 2.9rem);
+  line-height: 1.03;
+  letter-spacing: -0.032em;
+  font-weight: 600;
+}
+
+@utility t-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  font-weight: 500;
+}
+
+/* Numerals that want display presence: years, stats, figures. */
+@utility t-figure {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+@utility t-lead {
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.62;
+  letter-spacing: -0.011em;
+  color: var(--color-mute);
+}
+
+@utility t-body {
+  font-size: 0.9375rem;
+  line-height: 1.66;
+  letter-spacing: -0.006em;
+  color: var(--color-mute);
+}
+
+/* Compact technical label */
+@utility t-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-dim);
+}
+
+@utility t-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--color-dim);
+}
+
+/* ============================================================
+   SURFACE TREATMENTS
+   ============================================================ */
+
+@utility hairline-t {
+  border-top: 1px solid var(--color-line);
+}
+
+@utility hairline-b {
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* The one recurring "panel" — used sparingly */
+@utility panel {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.024),
+    rgba(255, 255, 255, 0.008)
+  );
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+
+/* Technical grid backdrop */
+@utility grid-field {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 68px 68px;
+}
+
+/* ============================================================
+   MOTION KEYFRAMES
+   ============================================================ */
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes signal-dash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.34;
+    r: 2.4;
+  }
+  50% {
+    opacity: 1;
+    r: 3.4;
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes packet-x {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(96px);
+    opacity: 0;
+  }
+}
+
+@keyframes node-blink {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+@keyframes wave-travel {
+  to {
+    stroke-dashoffset: -128;
+  }
+}
+
+/* --- About: three dimensions ----------------------------------
+   Visuals idle on pointer devices and only run on hover/focus.
+   On touch, where hover cannot happen, they simply run.        */
+
+.dimviz [data-anim] {
+  animation-play-state: paused;
+}
+
+.dim-card:hover .dimviz [data-anim],
+.dim-card:focus-within .dimviz [data-anim] {
+  animation-play-state: running;
+}
+
+@media (hover: none) {
+  .dimviz [data-anim] {
+    animation-play-state: running;
+  }
+}
+
+/* --- Project diagrams -----------------------------------------
+   Signals idle inside gallery cards and wake on hover/focus.
+   Case-study pages opt in with data-play="always".            */
+
+.dgm [data-anim] {
+  animation-play-state: paused;
+}
+
+.dgm[data-play="always"] [data-anim] {
+  animation-play-state: running;
+}
+
+.pj-card:hover .dgm [data-anim],
+.pj-card:focus-within .dgm [data-anim] {
+  animation-play-state: running;
+}
+
+@media (hover: none) {
+  .dgm [data-anim] {
+    animation-play-state: running;
+  }
+}
+
+/* A 640-unit diagram inside a ~330px phone card renders its labels at
+   about 5px. Below sm the secondary annotation is dropped and the
+   remaining labels are scaled up so the diagram still reads. */
+@media (max-width: 639px) {
+  .dgm .dgm-note {
+    display: none;
+  }
+  .dgm text:not(.dgm-note) {
+    font-size: 15px;
+    letter-spacing: 0.5px;
+  }
+}
+
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION — honoured globally
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+
+@utility text-balance-tight {
+  text-wrap: balance;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
+
+@utility mask-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  transform: translateY(-160%);
+  transition: transform var(--t-base) var(--ease-out-expo);
+  background: var(--color-ink-3);
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
