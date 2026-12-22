@@ -58,7 +58,11 @@ const MODES: {
       org: "Adzee Services Pvt. Ltd.",
       role: "Data Analytics Intern",
     },
-    projects: ["sevastream", "ai-voice-interview"],
+    projects: [
+      "india-weather-forecast",
+      "sevastream",
+      "ai-voice-interview",
+    ],
   },
   {
     id: "ai",
@@ -80,6 +84,7 @@ const MODES: {
     },
     projects: [
       "tomato-leaf-disease-detection",
+      "causaltwin",
       "ai-voice-interview",
       "modulation-classifier",
     ],

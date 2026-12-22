@@ -9,6 +9,8 @@ export type DiagramKey =
   | "riscv"
   | "aes"
   | "tomato"
+  | "weather"
+  | "causal"
   | "seva"
   | "voice"
   | "fsm"
@@ -37,6 +39,8 @@ export type Project = {
   featured?: boolean;
   tech: string[];
   github: string;
+  /** Public deployment, when there is one */
+  live?: string;
   diagram: DiagramKey;
   /** Short pipeline shown on the card visual */
   flow: string[];
@@ -161,6 +165,125 @@ export const projects: Project[] = [
   },
 
   {
+    slug: "india-weather-forecast",
+    title: "India Weather Forecast Explorer",
+    titleLines: ["India Weather", "Forecast Explorer"],
+    blurb:
+      "Raw ECMWF model output turned into a map anyone can read — rain, temperature, cloud and wind, with the bookkeeping done honestly.",
+    categories: ["Software"],
+    year: "2026",
+    featured: true,
+    tech: [
+      "React.js",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "NumPy",
+      "MapLibre GL",
+      "GitHub Actions",
+    ],
+    github: "https://github.com/hackmayu/india-weather-forecast",
+    live: "https://india-weather-forecast.vercel.app",
+    diagram: "weather",
+    flow: ["ECMWF", "PIPELINE", "API / STATIC", "MAP"],
+    skills: ["python", "react", "apis"],
+    sections: [
+      {
+        label: "Overview",
+        body: [
+          "A full-stack explorer for ECMWF open forecast data over India. It maps five model variables on a 0.25-degree grid up to 144 hours ahead, with search across 13,000+ places.",
+          "Built with AI assistance using Claude Code; the repository documents how.",
+        ],
+      },
+      {
+        label: "Problem / Motivation",
+        body: [
+          "Forecast files are hard to read. Rain is stored as a running total since the start of the forecast, units differ between models, and each file carries far more than one map needs.",
+        ],
+      },
+      {
+        label: "Architecture",
+        points: [
+          "Python pipeline — reads each file's index and downloads only the needed fields with HTTP range requests",
+          "Processing — unit conversion, cropping and differencing in NumPy, with checks that raise an error instead of guessing",
+          "Delivery — a FastAPI service, or static files the browser reads directly",
+          "Frontend — React, TypeScript and MapLibre GL for the map, timeline and place summaries",
+          "Automation — a GitHub Actions workflow that processes and publishes newer forecast runs",
+        ],
+      },
+      {
+        label: "Results",
+        points: [
+          "About 95% less data downloaded than fetching the full forecast files",
+          "Map step time cut from 1,672 ms to about 390 ms in a lab test with the CPU slowed 4x",
+          "186 automated tests: 87 backend and 99 frontend",
+        ],
+      },
+      {
+        label: "Engineering Challenges",
+        body: [
+          "The app can run with a server or as static files, and both must give the same answer. Parity tests compare the browser's results with recorded responses from the real API.",
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "causaltwin",
+    title: "CausalTwin",
+    titleLines: ["CausalTwin", "Root-Cause & What-If Analysis"],
+    blurb:
+      "Most models predict that a machine will fail. This one looks for the cause, then recommends the smallest change that lowers the risk.",
+    categories: ["AI / ML"],
+    year: "2026",
+    featured: true,
+    tech: ["Python", "Scikit-Learn", "SciPy", "Pandas", "Streamlit"],
+    github: "https://github.com/hackmayu/causaltwin",
+    diagram: "causal",
+    flow: ["SENSOR DATA", "CAUSAL GRAPH", "WHAT-IF", "SMALLEST FIX"],
+    skills: ["python", "ml"],
+    sections: [
+      {
+        label: "Overview",
+        body: [
+          "A Streamlit dashboard that learns cause-and-effect links from sensor data, simulates interventions, and recommends the smallest change that meets a risk goal.",
+          "Built with AI assistance. The headline results come from a simulated pump plant, where the true causes are known and every answer can be scored.",
+        ],
+      },
+      {
+        label: "Problem / Motivation",
+        body: [
+          "A sensor can track failure closely without causing it. Vibration rises before a breakdown, but damping the reading fixes nothing. Acting on correlation alone means changing the wrong thing.",
+        ],
+      },
+      {
+        label: "Architecture",
+        points: [
+          "Causal discovery — a lag-aware PC algorithm finds links between variables over time",
+          "Structural model — fitted equations estimate what happens when a variable is deliberately changed",
+          "Recommender — searches each lever within its limits for the smallest change that meets the goal",
+          "Confidence — bootstrap models give an interval and a grade for each recommendation",
+        ],
+      },
+      {
+        label: "Results",
+        points: [
+          "Met the 50% risk-reduction goal (within 2 points) in 32 of 32 simulated failure cases",
+          "61% average risk reduction; changes suggested by a gradient boosting baseline met the goal in none",
+          "Recovered the simulator's true causal graph with an F1-score of 0.99",
+          "3.1-point average error when predicting the effect of an intervention",
+        ],
+      },
+      {
+        label: "Limitations",
+        body: [
+          "On SKAB, a public pump and valve dataset, it found the strong physical link reliably but not the weaker valve effect. It has not been validated on a working industrial plant.",
+        ],
+      },
+    ],
+  },
+
+  {
     slug: "tomato-leaf-disease-detection",
     title: "Tomato Leaf Disease Detection",
     titleLines: ["Tomato Leaf", "Disease Detection"],
@@ -206,6 +329,14 @@ export const projects: Project[] = [
           "PyTorch for model definition, training and evaluation",
           "OpenCV for image preprocessing and augmentation",
           "Scikit-Learn for classical models and metric computation",
+        ],
+      },
+      {
+        label: "Results",
+        points: [
+          "ResNet50 reached 99.42% accuracy on 2,405 PlantVillage test images (F1-score 0.994)",
+          "SVM was the best classical model at 77.38% on the same images",
+          "On 2,081 PlantDoc field images, Vision Transformer performed best at 78.04%",
         ],
       },
       {

@@ -379,6 +379,119 @@ function Tomato() {
   );
 }
 
+/* ------------------------------ WEATHER ---------------------------- */
+
+function Weather() {
+  const steps = [
+    { l: "ECMWF", s: "GRIB" },
+    { l: "PIPELINE", s: "NUMPY" },
+    { l: "API", s: "FASTAPI" },
+    { l: "MAP", s: "REACT" },
+  ];
+  const w = 104;
+  const gap = 40;
+  const x0 = 44;
+  const y = 92;
+  // Deterministic rain cells on the model grid.
+  const cells = [1, 2, 4, 3, 1, 0, 2, 4, 5, 4, 2, 1, 1, 3, 4, 2, 1, 0];
+
+  return (
+    <g className="text-bone">
+      <Caption x={44} y={52}>
+        FORECAST MODEL → READABLE MAP
+      </Caption>
+
+      {steps.map((s, i) => (
+        <g key={s.l}>
+          <Box
+            x={x0 + i * (w + gap)}
+            y={y}
+            w={w}
+            h={50}
+            label={s.l}
+            sub={s.s}
+            accent={i === 3}
+          />
+          {i < steps.length - 1 && (
+            <Flow x1={x0 + i * (w + gap) + w} x2={x0 + (i + 1) * (w + gap)} y={y + 25} />
+          )}
+        </g>
+      ))}
+
+      <Pulse d={`M${x0} ${y + 25} H${x0 + 3 * (w + gap) + w}`} dur={4.6} />
+
+      {/* Model grid under the map stage */}
+      <path
+        d={`M528 ${y + 50} V176`}
+        stroke="var(--color-accent)"
+        strokeOpacity="0.25"
+        strokeDasharray="3 4"
+      />
+      {cells.map((c, i) => (
+        <rect
+          key={i}
+          x={476 + (i % 6) * 17.5}
+          y={180 + Math.floor(i / 6) * 17.5}
+          width="15.5"
+          height="15.5"
+          rx="1.5"
+          fill="var(--color-accent)"
+          fillOpacity={0.05 + c * 0.12}
+        />
+      ))}
+
+      <Caption x={44} y={198}>
+        RAIN · TEMPERATURE · CLOUD · WIND
+      </Caption>
+      <Caption x={44} y={218}>
+        0.25° GRID · UP TO 144 H
+      </Caption>
+    </g>
+  );
+}
+
+/* ---------------------------- CAUSALTWIN --------------------------- */
+
+function Causal() {
+  return (
+    <g className="text-bone">
+      <Caption x={44} y={48}>
+        CAUSE, NOT CORRELATION
+      </Caption>
+
+      <Box x={44} y={106} w={120} h={48} label="PUMP SPEED" sub="LEVER" accent />
+      <Box x={232} y={106} w={132} h={48} label="TEMPERATURE" sub="STATE" />
+      <Box x={476} y={106} w={120} h={48} label="FAILURE" sub="RISK" />
+      <Box x={232} y={202} w={132} h={44} label="VIBRATION" sub="DECOY" />
+
+      <Flow x1={164} x2={232} y={130} />
+      <Flow x1={364} x2={476} y={130} />
+      <Pulse d="M164 130 H476" dur={4.2} />
+
+      {/* Caused by the same state, but causes nothing */}
+      <path d="M298 154 V200" stroke="currentColor" strokeOpacity="0.2" />
+      <path
+        d="M294.5 194 L298 200 L301.5 194"
+        stroke="currentColor"
+        strokeOpacity="0.32"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M364 224 H536 V154"
+        stroke="currentColor"
+        strokeOpacity="0.16"
+        strokeDasharray="3 5"
+      />
+      <Caption x={384} y={242}>
+        CORRELATED ONLY
+      </Caption>
+      <Caption x={44} y={90}>
+        DO(X)
+      </Caption>
+    </g>
+  );
+}
+
 /* ---------------------------- SEVASTREAM --------------------------- */
 
 function Seva() {
@@ -644,6 +757,8 @@ const MAP: Record<DiagramKey, () => React.ReactElement> = {
   riscv: RiscV,
   aes: Aes,
   tomato: Tomato,
+  weather: Weather,
+  causal: Causal,
   seva: Seva,
   voice: Voice,
   fsm: Fsm,

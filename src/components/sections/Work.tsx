@@ -50,7 +50,7 @@ export function Work() {
 
           <Reveal delay={80} className="max-w-[38ch]">
             <p className="t-body">
-              Seven projects across hardware, software and intelligence. Each
+              Nine projects across hardware, software and intelligence. Each
               one opens into a case study — architecture, implementation and the
               parts that were genuinely difficult.
             </p>

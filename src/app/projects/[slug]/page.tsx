@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { GithubMark } from "@/components/ui/GithubMark";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -149,7 +149,18 @@ export default async function ProjectPage({
                   ))}
                 </ul>
 
-                <div className="mt-9">
+                <div className="mt-9 flex flex-col items-start gap-3">
+                  {project.live && (
+                    <ButtonLink
+                      href={project.live}
+                      external
+                      size="lg"
+                      className="w-full sm:w-auto"
+                    >
+                      Live demo
+                      <ArrowUpRight aria-hidden strokeWidth={1.6} className="size-4" />
+                    </ButtonLink>
+                  )}
                   <ButtonLink
                     href={project.github}
                     external
