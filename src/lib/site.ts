@@ -22,6 +22,7 @@ export const links = {
 
 export const resumes = {
   core: "/resume/Mayur-Jalan-Resume-Core-VLSI.pdf",
+  embedded: "/resume/Mayur-Jalan-Resume-Embedded-Systems.pdf",
   software: "/resume/Mayur-Jalan-Resume-Software-AI.pdf",
 } as const;
 

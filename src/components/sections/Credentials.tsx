@@ -4,9 +4,9 @@ import { Reveal } from "@/components/ui/Reveal";
 
 const ACHIEVEMENTS = [
   {
-    figure: "16,774",
-    title: "TCS CodeVita",
-    detail: "Global rank, Season 13",
+    figure: "Winner",
+    title: "Aditya Birla EngUnity",
+    detail: "Campus round",
   },
   {
     figure: "2×",
@@ -14,14 +14,19 @@ const ACHIEVEMENTS = [
     detail: "Internal round winner, 2024 & 2025",
   },
   {
-    figure: "2025",
-    title: "GirlScript Summer of Code",
-    detail: "Open-source contributor",
+    figure: "Finalist",
+    title: "Dr. Reddy's",
+    detail: "Digital AI track",
   },
   {
     figure: "Finalist",
     title: "Innovat-a-thon 3.0",
     detail: "2025",
+  },
+  {
+    figure: "16,774",
+    title: "TCS CodeVita",
+    detail: "Global rank, Season 13",
   },
 ];
 

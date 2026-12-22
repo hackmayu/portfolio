@@ -12,9 +12,16 @@ const TRACKS = [
     file: "Mayur-Jalan-Resume-Core-VLSI.pdf",
   },
   {
+    kicker: "Embedded Systems",
+    lead: "Firmware, drivers and real-time code.",
+    tags: ["Embedded C", "FreeRTOS", "ESP32", "UART / I2C", "Bare Metal"],
+    href: resumes.embedded,
+    file: "Mayur-Jalan-Resume-Embedded-Systems.pdf",
+  },
+  {
     kicker: "Software / AI",
     lead: "Systems, data and intelligence.",
-    tags: ["Python", "AI / ML", "Data", "Full Stack", "GenAI"],
+    tags: ["Python", "AI / ML", "Data", "Full Stack", "Deep Learning"],
     href: resumes.software,
     file: "Mayur-Jalan-Resume-Software-AI.pdf",
   },
@@ -33,26 +40,26 @@ export function Resume() {
         <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Reveal y={18}>
             <h2 id="resume-title" className="t-h1 max-w-[14ch]">
-              Two directions.
+              Three directions.
               <br />
               <span className="text-dim">One engineer.</span>
             </h2>
           </Reveal>
           <Reveal delay={80}>
             <p className="t-body max-w-[36ch]">
-              Two tailored versions of the same profile — pick whichever matches
+              Three tailored versions of the same profile — pick whichever matches
               the role you&rsquo;re hiring for.
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-2">
+        <div className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-3">
           {TRACKS.map((t, i) => (
             <Reveal key={t.kicker} delay={i * 90} y={18}>
               <a
                 href={t.href}
                 download={t.file}
-                className="group/rz relative flex h-full flex-col justify-between overflow-hidden rounded-lg border border-line bg-ink-2/60 p-8 outline-none transition-[border-color,background-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-line-2 hover:bg-ink-3/70 focus-visible:border-accent lg:p-10"
+                className="group/rz relative flex h-full flex-col justify-between overflow-hidden rounded-lg border border-line bg-ink-2/60 p-8 outline-none transition-[border-color,background-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-line-2 hover:bg-ink-3/70 focus-visible:border-accent xl:p-10"
               >
                 {/* Corner rule that draws in on hover */}
                 <span
